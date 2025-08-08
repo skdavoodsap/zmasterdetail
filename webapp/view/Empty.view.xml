@@ -1,11 +1,13 @@
 <mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
      controllerName="zmasterdetail.controller.Empty">
-    <Page title="Empty View111">
+    <!--  Date :  08Aug2025 12.20 PM-->
+    <Page title="Empty View 08Aug2025 ">
+         <Label text="Enter Data : " />
+         <Input id="idInput01" value=""></Input>
+         <Button text="Click Me"   press="onpressButton"   />   
         <Image src="https://4.img-dpreview.com/files/p/E~TS590x0~articles/3925134721/0266554465.jpeg" 
                width="100%" height="80%" />
 
-         <Label text="Enter Data : " />
-         <Input id="idInput01" value=""></Input>
-         <Button text="Click Me"   press="onpressButton"   />      
+           
     </Page>
 </mvc:View>
