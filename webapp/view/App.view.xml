@@ -1,0 +1,12 @@
+<mvc:View controllerName="zmasterdetail.controller.App"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <!--
+    <App id="app">
+    </App>
+    -->
+	<SplitApp id="rootControl">
+	</SplitApp>
+
+</mvc:View>

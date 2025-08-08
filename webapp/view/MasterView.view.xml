@@ -1,0 +1,49 @@
+<mvc:View controllerName="zmasterdetail.controller.MasterView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="Orders List">
+
+        <content>
+            <SearchField id="idSearch" search="onSearch"></SearchField>
+            <List id="idList" items="{/fruits}" mode="SingleSelectMaster" 
+            delete="onDelete" selectionChange="onItemPress">
+                <items>
+                     <!-- To show a business object data create object list item -->
+                    <ObjectListItem title="{name}" intro="{healthBenefit}" icon="{image}"
+                                    number="{price}" numberUnit="{curr}"
+                    >
+                        <attributes>
+                            <ObjectAttribute title="Type" text="{taste}"></ObjectAttribute>
+                        </attributes>
+                     
+                        <firstStatus>
+                            <ObjectStatus text="{path: 'availability',
+                                                 formatter: '.formatter.getStatus'}"
+                                                 
+                                          state="{path: 'availability',
+                                                 formatter: '.formatter.getStatusColor'}">             </ObjectStatus>
+                        </firstStatus>
+                       
+                    </ObjectListItem>
+                </items>
+            </List>
+        </content>
+        <headerContent>
+            <Button icon="sap-icon://action" press="onNext" />
+        </headerContent>
+
+
+        <!--
+        <Label text="Welcome to BAS Tool" />
+        <List id="orders" 
+            items="{/orders}"
+            mode="SingleSelectMaster"
+            selectionChange="onSelectionChange">
+            <items>
+                <StandardListItem title="{orderName}" 
+                    type="Active"   press="onSelectionChange"/>
+            </items>
+		</List>
+        -->
+    </Page>
+</mvc:View>

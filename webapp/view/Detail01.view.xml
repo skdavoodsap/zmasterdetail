@@ -1,0 +1,42 @@
+<mvc:View controllerName="zmasterdetail.controller.Detail01"
+    xmlns:mvc="sap.ui.core.mvc"
+ 	xmlns:core="sap.ui.core"	
+    xmlns="sap.m">
+    <Page id="Detail01page" title="{orderName}"
+        	navButtonPress="onNavBack"  
+            showNavButton="{device>/system/phone}"
+        >
+       <content>
+            <ObjectHeader title="{name}" intro="{healthBenefit}" number="{price}" 
+                          numberUnit="{curr}" icon="{image}"></ObjectHeader>
+			<Label text="Date : "  />
+            <Text text="{dateModel>/date}"   />
+            <IconTabBar >
+                <items>
+					
+                    <IconTabFilter icon="sap-icon://warning" iconColor="Positive" text="Details">
+                        <core:Fragment fragmentName="zmasterdetail.fragments.moreInfo" type="XML" />
+                    </IconTabFilter>
+
+					
+                    <IconTabFilter icon="sap-icon://supplier" iconColor="Marker" text="Suppliers">
+                        <core:Fragment fragmentName="zmasterdetail.fragments.supplier" type="XML" />
+                    </IconTabFilter>
+                    <IconTabFilter icon="sap-icon://home" iconColor="Negative" text="Cities">
+                        <core:Fragment fragmentName="zmasterdetail.fragments.cities" type="XML" />
+                    </IconTabFilter>
+					
+                </items>
+            </IconTabBar>
+			
+        </content>
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer ></ToolbarSpacer>
+                <Button text="Save" press="onSave" type="Accept"></Button>
+                <Button text="Cancel" press="onCancel" type="Reject"></Button>
+            </Toolbar>
+        </footer>
+
+    </Page>
+</mvc:View>

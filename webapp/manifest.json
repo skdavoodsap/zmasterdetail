@@ -1,0 +1,133 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "zmasterdetail",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.18.3",
+      "toolsId": "787e6e68-c434-4eee-a028-5ff473aed7ba"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.138.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zmasterdetail.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "rootControl",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "zmasterdetail.view",
+        "async": true,
+        "viewPath": "zmasterdetail.view"
+      },
+      "routes": [
+        {
+          "name": "RouteMasterView",
+          "pattern": ":?query:",
+          "target": [  "TargetMasterView" , "targetEmpty"  ]
+        },
+        
+        {
+					"name": "fruitDetails",
+					"pattern": "fruits/{fruitId}",
+					"target": [  "TargetMasterView",  "orderDetails"  ]
+				},
+				{
+					"name": "productDetails",
+					"pattern": "orders/:orderId:/products/:productId:",
+					"target": [  "TargetMasterView",  "productDetails"  ]
+				}
+
+
+      ],
+      "targets": {
+        "TargetMasterView": {        
+          "name": "MasterView",
+          "controlAggregation": "masterPages",
+					"level": 0
+        },
+        "targetEmpty": {
+					"name": "Empty",
+					"controlAggregation": "detailPages",					
+					"level": 0
+				},
+      "orderDetails": {
+					"name": "Detail01",
+					"controlAggregation": "detailPages",
+					"title": {
+						"parts": [ "orderName" 	],
+						"formatter": "jQuery.sap.formatMessage"
+					},
+					"level": 1
+				},
+				"productDetails": {
+					"name": "Detail02",
+					"controlAggregation": "detailPages",
+					"title": {
+						"parts": [ "productName"   ],
+						"formatter": "jQuery.sap.formatMessage"
+				  	},
+					"level": 2
+				}
+      }
+    },
+    "rootView": {
+      "viewName": "zmasterdetail.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
